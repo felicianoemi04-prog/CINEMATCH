@@ -13,7 +13,7 @@ import { Generiammessi, type Stato } from "./script/Suggerimenti";
 const router = createBrowserRouter([
   {
     path: "/",
-    element: <Pag_iniziale></Pag_iniziale>,
+    element: <Pag_iniziale />,
   },
   {
     path: "/esplora/sceltageneri",
