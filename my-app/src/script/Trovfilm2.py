@@ -5,7 +5,7 @@ import requests
 
 API_KEY = "3b2c29a3b0d77aa319c73ebac1027584"
 COUNTRY_CODE = "IT"
-TARGET_MOVIE_COUNT = 100
+TARGET_MOVIE_COUNT = 5000
 
 session = requests.Session()
 

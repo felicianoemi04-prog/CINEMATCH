@@ -5,7 +5,7 @@ import requests
 
 API_KEY = "3b2c29a3b0d77aa319c73ebac1027584"  # La tua chiave API di TMDB
 COUNTRY_CODE = "IT"  # Paese di riferimento
-TARGET_MOVIE_COUNT = 100
+TARGET_MOVIE_COUNT = 5000
 
 # Sessione requests per riutilizzare la connessione
 session = requests.Session()

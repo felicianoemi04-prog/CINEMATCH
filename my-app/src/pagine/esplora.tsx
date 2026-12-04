@@ -10,7 +10,9 @@ export default function Pag_4() {
   },[state])
   function vedi() {
     dispatch({ type: "visto" });
+    dispatch({type:"vedi"})
     window.open(state.url, "blank");
+
   }
     return (
     <>
