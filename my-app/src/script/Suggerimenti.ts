@@ -9,37 +9,38 @@ export type Film = {
   id: number;
   trailer: string;
 };
-export const Generiammessi = [
-  "Avventura",
-  "Azione",
-  "Romance",
-  "Horror",
-  "Crime",
-  "Famiglia",
-  "Fantascienza",
-  "Musica",
-  "Storia",
-  "Fantasy",
-  "Mistero",
-  "Thriller",
-  "Commedia",
-  "Guerra",
-  "Dramma",
-  "Western",
-  "Animazione",
-];
+export const Generifilm =
+  ['Horror',
+  'Guerra',
+  'Crime',
+  'Famiglia',
+  'Fantascienza',
+  'Azione',
+  'Storia',
+  'Documentario',
+  'Dramma',
+  'Fantasy',
+  'Commedia',
+  'Musica',
+  'Animazione',
+  'Mistero',
+  'Western',
+  'Romance',
+  'Thriller',
+  'Avventura',
+  'televisione film']
 
 export type Stato = {
   corrente: Film | null;
   preferiti: number[];
   dispreferiti: number[];
-  visti: Film[];
+  visti: number[];
   gusti: number[];
   piattaforme: string[];
   url: string;
 };
-export function converti(g: string[]): number[] {
-  return Generiammessi.map((c) => (g.includes(c) ? 1 : 0));
+export function converti(g: string[],gamm: string[]): number[] {
+  return gamm.map((c) => (g.includes(c) ? 1 : 0));
 }
 function distanza(v1: number[], v2: number[]): number {
   const d2 = v1.map((f, i) => f - v2[i]);
@@ -49,15 +50,15 @@ function distanza(v1: number[], v2: number[]): number {
 export default function Calcolo(
   film: Film[],
   preferenza: number[],
-  filmvisti: Film[],
+  filmvisti: number[],
   piattaforme: string[],
   filmpiaciuti: number[],
   filmdispiaciuti: number[],
+  grif:string[],
 ): Film | undefined {
-  const filmvistiid = filmvisti.map((f) => f.id);
   const filmnuovi = film.filter(
     (f) =>
-      !filmvistiid.includes(f.id) &&
+      !filmvisti.includes(f.id) &&
       piattaforme.includes(f.piattaforma) &&
       !filmpiaciuti.includes(f.id) &&
       !filmdispiaciuti.includes(f.id),
@@ -67,16 +68,16 @@ export default function Calcolo(
   }
   filmnuovi.sort(
     (a, b) =>
-      distanza(converti(a.generi), preferenza) -
-      distanza(converti(b.generi), preferenza),
+      distanza(converti(a.generi,grif), preferenza) -
+      distanza(converti(b.generi,grif), preferenza),
   );
   return filmnuovi[0];
 }
 
-export function AggGusti(pref: number[], film: Film, mod: "+" | "-"): number[] {
+export function AggGusti(pref: number[], film: Film, mod: "+" | "-",grif :string[]): number[] {
   if (mod === "+") {
-    return pref.map((n, i) => n + converti(film.generi)[i]);
+    return pref.map((n, i) => n + converti(film.generi,grif)[i]);
   } else {
-    return pref.map((n, i) => n - converti(film.generi)[i]);
+    return pref.map((n, i) => n - converti(film.generi,grif)[i]);
   }
 }

@@ -2,7 +2,7 @@ import json
 
 
 # NOTA: Se il tuo catalogo è un file JSON, puoi caricarlo così:
-with open('catalogo_5000_film.json', 'r', encoding='utf-8') as f:
+with open('catalogo_film_trailer.json', 'r', encoding='utf-8') as f:
   Catalogo = json.load(f)
 
 

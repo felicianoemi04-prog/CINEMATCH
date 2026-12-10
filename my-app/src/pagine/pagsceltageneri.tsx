@@ -2,11 +2,12 @@ import { useNavigate } from "react-router-dom";
 import { useContext, useState } from "react";
 import Selector from "./Botton";
 import { ContestoReduce } from "../component/Contestoreduce";
-import { Generiammessi } from "../script/Suggerimenti";
+import {Generifilm} from "../script/Suggerimenti";
 export default function Pagsceltageneri(){
   const [genscelti, setgenscelti] = useState<string[]>([]);
   const dispatch = useContext(ContestoReduce);
   const navigate = useNavigate();
+  const Generi=Generifilm
 
   function toggleGeneri(id: string) {
     if (genscelti.includes(id)) {
@@ -19,8 +20,8 @@ export default function Pagsceltageneri(){
     dispatch({ type: "agg_gusti", value: genscelti });
     navigate("/esplora/sceglipiattaforma");
   }
-  const prima_parte=Generiammessi.slice(0,Math.ceil(Generiammessi.length/2))
-  const seconda_parte=Generiammessi.slice(Math.ceil(Generiammessi.length/2), Generiammessi.length)
+  const prima_parte=Generi.slice(0,Math.ceil(Generi.length/2))
+  const seconda_parte=Generi.slice(Math.ceil(Generi.length/2), Generi.length)
   return (
     <>
       <div

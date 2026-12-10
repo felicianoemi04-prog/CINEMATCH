@@ -1,8 +1,9 @@
-import { Catalogo } from "./data/catalogo_5000_film";
 import Calcolo from "./script/Suggerimenti";
+import { Catalogo } from "./data/catalogo_film_trailer";
 import { AggGusti } from "./script/Suggerimenti";
 import { converti } from "./script/Suggerimenti";
 import Doveguardarlo from "./script/trovasito";
+import { Generifilm } from "./script/Suggerimenti";
 type action =
   | { type: "like"; payload: number }
   | { type: "dislike"; payload: number }
@@ -13,11 +14,12 @@ type action =
   | { type: "set_corrente" };
 
 export default function Reducer(state: Stato, action: action) {
+  const generi=Generifilm
   switch (action.type) {
     case "like": {
       const cor = state.corrente;
       const nuovipreferiti = [...state.preferiti, cor.id];
-      const nuovigusti: number[] = AggGusti(state.gusti, cor, "+");
+      const nuovigusti: number[] = AggGusti(state.gusti, cor, "+",generi);
       const nuovocorrente = Calcolo(
         Catalogo,
         nuovigusti,
@@ -25,6 +27,7 @@ export default function Reducer(state: Stato, action: action) {
         state.piattaforme,
         nuovipreferiti,
         state.dispreferiti,
+        generi
       );
 
       return {
@@ -37,7 +40,7 @@ export default function Reducer(state: Stato, action: action) {
     case "dislike": {
       const cor = state.corrente;
       const nuovidispreferiti = [...state.dispreferiti, cor.id];
-      const nuovigusti = AggGusti(state.gusti, cor, "-");
+      const nuovigusti = AggGusti(state.gusti, cor, "-",generi);
       const nuovocorrente = Calcolo(
         Catalogo,
         nuovigusti,
@@ -45,6 +48,7 @@ export default function Reducer(state: Stato, action: action) {
         state.piattaforme,
         state.preferiti,
         nuovidispreferiti,
+        generi
       );
 
       return {
@@ -56,7 +60,7 @@ export default function Reducer(state: Stato, action: action) {
     }
     case "visto":
       const cor = state.corrente;
-      const nuovivisti = [...state.visti, cor];
+      const nuovivisti = [...state.visti, cor.id];
       const nuovocorrente = Calcolo(
         Catalogo,
         state.gusti,
@@ -64,6 +68,7 @@ export default function Reducer(state: Stato, action: action) {
         state.piattaforme,
         state.preferiti,
         state.dispreferiti,
+        generi
       );
       return {
         ...state,
@@ -80,7 +85,7 @@ export default function Reducer(state: Stato, action: action) {
         piattaforme: action.value,
       };
     case "agg_gusti":
-      const nuovigusti = converti(action.value);
+      const nuovigusti = converti(action.value,generi);
       console.log(nuovigusti);
       return {
         ...state,
@@ -94,6 +99,7 @@ export default function Reducer(state: Stato, action: action) {
         state.piattaforme,
         state.preferiti,
         state.dispreferiti,
+        generi
       );
       return {
         ...state,

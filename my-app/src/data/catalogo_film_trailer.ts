@@ -1,4 +1,4 @@
-[
+export  const Catalogo=[
     {
         "nome": "Obsession",
         "paese": "United States",

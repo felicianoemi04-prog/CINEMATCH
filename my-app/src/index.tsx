@@ -6,7 +6,7 @@ import Pagsceltageneri from "./pagine/pagsceltageneri";
 import Pagsceltapiat from "./pagine/pagsceltapiattaforme";
 import Pag_4 from "./pagine/esplora";
 import type { Stato } from "./script/Suggerimenti";
-import { Generiammessi } from "./script/Suggerimenti";
+import { Generifilm } from "./script/Suggerimenti";
 import { ContestoStato } from "./component/Contestostato";
 import { ContestoReduce } from "./component/Contestoreduce";
 const router = createBrowserRouter([
@@ -28,8 +28,9 @@ const router = createBrowserRouter([
   },
 ]);
 export default function Provider() {
-  const giniziali = Generiammessi.map(() => 0);
-  const initialState:Stato =localStorage.getItem("stato")? JSON.parse(localStorage.getItem("stato")):
+  const giniziali = Generifilm.map(() => 0);
+  const initialState: Stato = localStorage.getItem("stato") ?
+    JSON.parse(localStorage.getItem("stato")) :
    {
     corrente: null,
     preferiti: [],
