@@ -2,12 +2,11 @@ import { useNavigate } from "react-router-dom";
 import { useContext, useState } from "react";
 import Selector from "./Botton";
 import { ContestoReduce } from "../component/Contestoreduce";
-import {Generifilm} from "../script/Suggerimenti";
 export default function Pagsceltageneri(){
   const [genscelti, setgenscelti] = useState<string[]>([]);
   const dispatch = useContext(ContestoReduce);
   const navigate = useNavigate();
-  const Generi=Generifilm
+  const Generi=dispatch("ottieni_generi")
 
   function toggleGeneri(id: string) {
     if (genscelti.includes(id)) {

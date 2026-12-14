@@ -1,9 +1,7 @@
-import Calcolo from "./script/Suggerimenti";
-import { Catalogo } from "./data/catalogo_film_trailer";
-import { AggGusti } from "./script/Suggerimenti";
-import { converti } from "./script/Suggerimenti";
-import Doveguardarlo from "./script/trovasito";
-import { Generifilm } from "./script/Suggerimenti";
+import Calcolo, { Generageneri,Generapiattaforme } from "./script/Suggerimenti";
+import { Catalogofilm } from "./data/catalogo_film_trailer";
+import type{ Stato } from "./script/Suggerimenti";
+import { CatalogoSerie } from "./data/catalogoSerieIndiedef";
 type action =
   | { type: "like"; payload: number }
   | { type: "dislike"; payload: number }
@@ -11,50 +9,55 @@ type action =
   | { type: "vedi"; payload: number }
   | { type: "agg_gusti"; value: string[] }
   | { type: "agg_piat"; value: string[] }
-  | { type: "set_corrente" };
+  | { type: "set_corrente" }
+  | { type: "ottieni_generi" }
+  | {type: "ottieni_piattaforme"};
+
 
 export default function Reducer(state: Stato, action: action) {
-  const generi=Generifilm
+  const cataloghi={"film":Catalogofilm,"serie":CatalogoSerie,"corti":Catalogocorti}
+  const Catalogo=cataloghi[state.modalita]
+  const piattaforme=[...new Set(...Generapiattaforme(cataloghi["film"]),...Generapiattaforme(cataloghi["serie"]),...Generapiattaforme(cataloghi["corti"]))]
   switch (action.type) {
+    case "ottieni_generi": {
+      return Generageneri(Catalogo)
+    };
+    case "ottieni_piattaforme":{
+      return piattaforme
+    };
     case "like": {
       const cor = state.corrente;
       const nuovipreferiti = [...state.preferiti, cor.id];
-      const nuovigusti: number[] = AggGusti(state.gusti, cor, "+",generi);
       const nuovocorrente = Calcolo(
         Catalogo,
-        nuovigusti,
         state.visti,
         state.piattaforme,
         nuovipreferiti,
         state.dispreferiti,
-        generi
+        state.generidipartenza
       );
 
       return {
         ...state,
         preferiti: nuovipreferiti,
-        gusti: nuovigusti,
         corrente: nuovocorrente,
       };
     }
     case "dislike": {
       const cor = state.corrente;
       const nuovidispreferiti = [...state.dispreferiti, cor.id];
-      const nuovigusti = AggGusti(state.gusti, cor, "-",generi);
       const nuovocorrente = Calcolo(
         Catalogo,
-        nuovigusti,
         state.visti,
         state.piattaforme,
         state.preferiti,
         nuovidispreferiti,
-        generi
+        state.generidipartenza
       );
 
       return {
         ...state,
         dispreferiti: nuovidispreferiti,
-        gusti: nuovigusti,
         corrente: nuovocorrente,
       };
     }
@@ -63,12 +66,11 @@ export default function Reducer(state: Stato, action: action) {
       const nuovivisti = [...state.visti, cor.id];
       const nuovocorrente = Calcolo(
         Catalogo,
-        state.gusti,
         nuovivisti,
         state.piattaforme,
         state.preferiti,
         state.dispreferiti,
-        generi
+        state.generidipartenza
       );
       return {
         ...state,
@@ -77,7 +79,7 @@ export default function Reducer(state: Stato, action: action) {
       };
     case "vedi": {
 
-      return{...state, url: Doveguardarlo(state.piattaforme)}
+      return
     }
     case "agg_piat":
       return {
@@ -85,21 +87,19 @@ export default function Reducer(state: Stato, action: action) {
         piattaforme: action.value,
       };
     case "agg_gusti":
-      const nuovigusti = converti(action.value,generi);
-      console.log(nuovigusti);
       return {
+
         ...state,
-        gusti: nuovigusti,
+        generidipartenza: action.value
       };
     case "set_corrente": {
       const nuovocorrente = Calcolo(
         Catalogo,
-        state.gusti,
         state.visti,
         state.piattaforme,
         state.preferiti,
         state.dispreferiti,
-        generi
+        state.generidipartenza
       );
       return {
         ...state,
