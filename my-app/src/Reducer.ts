@@ -1,7 +1,7 @@
 import Calcolo, { Generageneri,Generapiattaforme } from "./script/Suggerimenti";
-import { Catalogofilm } from "./data/catalogo_film_trailer";
+import { CatalogoFilm } from "./data/nuovonuovocat";
 import type{ Stato } from "./script/Suggerimenti";
-import { CatalogoSerie } from "./data/catalogoSerieIndiedef";
+import { CatalogoSerie } from "./data/catalogoSerieIndie";
 type action =
   | { type: "like"; payload: number }
   | { type: "dislike"; payload: number }
@@ -15,7 +15,7 @@ type action =
 
 
 export default function Reducer(state: Stato, action: action) {
-  const cataloghi={"film":Catalogofilm,"serie":CatalogoSerie,"corti":Catalogocorti}
+  const cataloghi={"film":CatalogoFilm,"serie":CatalogoSerie,"corti":Catalogocorti}
   const Catalogo=cataloghi[state.modalita]
   const piattaforme=[...new Set(...Generapiattaforme(cataloghi["film"]),...Generapiattaforme(cataloghi["serie"]),...Generapiattaforme(cataloghi["corti"]))]
   switch (action.type) {

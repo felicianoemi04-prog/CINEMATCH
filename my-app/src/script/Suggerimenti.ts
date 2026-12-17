@@ -1,5 +1,5 @@
 
-export type Film = {
+export type Media = {
   nome: string;
   paese: string;
   regista: string;
@@ -7,16 +7,17 @@ export type Film = {
   durata: number;
   piattaforma: string;
   generi: string[];
-  id: number;
+  id:string;
   trailer: string;
+  url : string;
 };
 
 
 export type Stato = {
-  corrente: Film | null;
-  preferiti: number[];
-  dispreferiti: number[];
-  visti: number[];
+  corrente: Media | null;
+  preferiti: string[];
+  dispreferiti: string[];
+  visti: string[];
   piattaforme: string[];
   url: string;
   generidipartenza: string[];
@@ -37,22 +38,22 @@ function distanza(v1: number[], v2: number[]): number {
 }
 
 
-export function Generageneri(catalogo: Film[]): string[] {
+export function Generageneri(catalogo: Media[]): string[] {
   return [...new Set(catalogo.map((f)=>f.generi).flat())]
 }
 
-export function Generapiattaforme(catalogo: Film[]): string[]{
+export function Generapiattaforme(catalogo: Media[]): string[]{
   return [... new Set(catalogo.map((f)=> f.piattaforma))]
 }
 
 export default function Calcolo(
-  film: Film[],
-  filmvisti: number[],
+  film: Media[],
+  filmvisti: string[],
   piattaforme: string[],
-  filmpiaciuti: number[],
-  filmdispiaciuti: number[],
+  filmpiaciuti: string[],
+  filmdispiaciuti: string[],
   generidipartenza:string[],
-): Film | undefined {
+): Media | undefined {
   const preferenza=GeneraGusti(filmpiaciuti,filmdispiaciuti,film,generidipartenza)
   const grif=Generageneri(film)
   const filmnuovi = film.filter(
@@ -74,9 +75,9 @@ export default function Calcolo(
   return filmnuovi[0];
 }
 
-export function GeneraGusti(preferiti:number[], dispreferiti:number[],catalogo:Film[],generidipartenza:string[]): number[]{
-  const pref=Trovafilm(preferiti, catalogo)
-  const disp=Trovafilm(dispreferiti, catalogo)
+export function GeneraGusti(preferiti:string[], dispreferiti:string[],catalogo:Media[],generidipartenza:string[]): number[]{
+  const pref=TrovaMedia(preferiti, catalogo)
+  const disp=TrovaMedia(dispreferiti, catalogo)
   const gen=Generageneri(catalogo)
   const prefpartenza=converti(generidipartenza, gen)
   const sommapref=pref.map((f)=>converti(f.generi,gen)).reduce((somma,l)=>somma.map((n,i)=>n+l[i]),prefpartenza)
@@ -84,6 +85,6 @@ export function GeneraGusti(preferiti:number[], dispreferiti:number[],catalogo:F
   return sommapref.map((n,i)=>n-sommadisp[i])
 }
 
-function Trovafilm(id:number[], catalogo:Film[]):Film[] {
+function TrovaMedia(id:string[], catalogo:Media[]):Media[] {
   return catalogo.filter((f)=> id.includes(f.id))
 }

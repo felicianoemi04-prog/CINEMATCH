@@ -1,25 +1,11 @@
 // File generato automaticamente dallo script Python
-export type TipologiaContenuto = "film" | "serie" | "corto";
-
-export interface ContenutoMedia {
-  id: number;
-  nome: string;
-  regista: string;
-  tipologia: TipologiaContenuto;
-  generi: string[];
-  piattaforma: string;
-  url: string;
-  anno: number;
-  lingua: string;
-  trailer?: string;
-}
-
-export const CatalogoSerie: ContenutoMedia[] = [
+import type { Media } from "../script/Suggerimenti";
+export const CatalogoSerie: Media[] = [
   {
     "id": 1,
     "nome": "The Walking Dead",
     "regista": "Ryan Degard",
-    "tipologia": "serie",
+    "tipo": "Serie",
     "generi": [
       "Drama",
       "Action",

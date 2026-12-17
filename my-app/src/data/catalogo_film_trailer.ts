@@ -1,4 +1,4 @@
-export  const Catalogofilm=[
+export  const atalogofilm=[
     {
         "nome": "Obsession",
         "paese": "United States",
