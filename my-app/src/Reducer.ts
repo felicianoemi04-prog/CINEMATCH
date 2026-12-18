@@ -11,14 +11,18 @@ type action =
   | { type: "agg_piat"; value: string[] }
   | { type: "set_corrente" }
   | { type: "ottieni_generi" }
-  | {type: "ottieni_piattaforme"};
+  | { type: "ottieni_piattaforme" }
+  | { type: "set_mediatype", payload: string };
 
 
 export default function Reducer(state: Stato, action: action) {
-  const cataloghi={"film":CatalogoFilm,"serie":CatalogoSerie,"corti":Catalogocorti}
+  const cataloghi={"Film":CatalogoFilm,"SerieTV":CatalogoSerie}
   const Catalogo=cataloghi[state.modalita]
-  const piattaforme=[...new Set(...Generapiattaforme(cataloghi["film"]),...Generapiattaforme(cataloghi["serie"]),...Generapiattaforme(cataloghi["corti"]))]
+  const piattaforme=[...new Set(...Generapiattaforme(cataloghi["Film"]),...Generapiattaforme(cataloghi["SerieTV"]))]
   switch (action.type) {
+    case "set_mediatype": {
+      return { ...state, modalita: action.payload }
+    }
     case "ottieni_generi": {
       return Generageneri(Catalogo)
     };

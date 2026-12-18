@@ -21,7 +21,7 @@ export type Stato = {
   piattaforme: string[];
   url: string;
   generidipartenza: string[];
-  modalita: string;
+  modalita: "Film"|"SerieTV";
 };
 
 
