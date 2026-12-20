@@ -6,7 +6,7 @@ export default function Pag_iniziale() {
     if (localStorage.getItem("stato")) {
       navigate("/esplora")
     } else {
-      navigate("/esplora/sceltageneri")
+      navigate("/esplora/sceltamedia")
     }
   }
   return (

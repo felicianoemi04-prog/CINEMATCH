@@ -1,13 +1,13 @@
 import { useNavigate } from "react-router-dom";
-import Selector from "./Botton";
 import { useContext, useState } from "react";
 import { ContestoReduce } from "../component/Contestoreduce";
+import { PiattaformeScelta } from "../script/Generi";
 
 export default function Pagsceltapiat() {
   const [piatscelti, setpiatscelti] = useState<string[]>([]);
   const dispatch = useContext(ContestoReduce);
   const navigate = useNavigate();
-  const Piattaforme=dispatch("ottieni_piattaforme")
+  const Piattaforme=PiattaformeScelta
   function togglepiat(id: string) {
     if (piatscelti.includes(id)) {
       setpiatscelti(piatscelti.filter((g) => g != id));
@@ -21,11 +21,10 @@ export default function Pagsceltapiat() {
     navigate("/esplora");
   }
   return (
-    <>
-      {Piattaforme.map((g) => (
-        <Selector id={g} key={g} func={() => togglepiat(g)}></Selector>
-      ))}
-      <button onClick={() => prosegui()}>Avanti</button>
-    </>
+<>
+      <div>{Piattaforme.map((p) => <button key={p} onClick={() => togglepiat(p)} >{p}</button>)}
+</div>
+<button onClick={()=>prosegui()}>Prosegui</button>
+  </>
   );
 }

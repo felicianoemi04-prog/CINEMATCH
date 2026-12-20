@@ -1,4 +1,4 @@
-import Calcolo, { Generageneri,Generapiattaforme } from "./script/Suggerimenti";
+import Calcolo from "./script/Suggerimenti";
 import { CatalogoFilm } from "./data/nuovonuovocat";
 import type{ Stato } from "./script/Suggerimenti";
 import { CatalogoSerie } from "./data/catalogoSerieIndie";
@@ -6,7 +6,7 @@ type action =
   | { type: "like"; payload: number }
   | { type: "dislike"; payload: number }
   | { type: "visto"; payload: number }
-  | { type: "vedi"; payload: number }
+  | { type: "vedi" }
   | { type: "agg_gusti"; value: string[] }
   | { type: "agg_piat"; value: string[] }
   | { type: "set_corrente" }
@@ -18,18 +18,11 @@ type action =
 export default function Reducer(state: Stato, action: action) {
   const cataloghi={"Film":CatalogoFilm,"SerieTV":CatalogoSerie}
   const Catalogo=cataloghi[state.modalita]
-  const piattaforme=[...new Set(...Generapiattaforme(cataloghi["Film"]),...Generapiattaforme(cataloghi["SerieTV"]))]
   switch (action.type) {
     case "set_mediatype": {
       return { ...state, modalita: action.payload }
     }
-    case "ottieni_generi": {
-      return Generageneri(Catalogo)
-    };
-    case "ottieni_piattaforme":{
-      return piattaforme
-    };
-    case "like": {
+   case "like": {
       const cor = state.corrente;
       const nuovipreferiti = [...state.preferiti, cor.id];
       const nuovocorrente = Calcolo(
@@ -82,9 +75,10 @@ export default function Reducer(state: Stato, action: action) {
         corrente: nuovocorrente,
       };
     case "vedi": {
-
-      return
-    }
+      const cor = state.corrente
+      const nuovivisti = [...state.visti, cor.id]
+      return { ...state, visti: nuovivisti }
+    };
     case "agg_piat":
       return {
         ...state,

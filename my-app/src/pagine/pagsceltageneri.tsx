@@ -1,12 +1,12 @@
 import { useNavigate } from "react-router-dom";
 import { useContext, useState } from "react";
-import Selector from "./Botton";
 import { ContestoReduce } from "../component/Contestoreduce";
+import { GeneriScelta } from "../script/Generi";
 export default function Pagsceltageneri(){
   const [genscelti, setgenscelti] = useState<string[]>([]);
   const dispatch = useContext(ContestoReduce);
   const navigate = useNavigate();
-  const Generi=dispatch("ottieni_generi")
+  const Generi=GeneriScelta
 
   function toggleGeneri(id: string) {
     if (genscelti.includes(id)) {
@@ -23,46 +23,16 @@ export default function Pagsceltageneri(){
   const seconda_parte=Generi.slice(Math.ceil(Generi.length/2), Generi.length)
   return (
     <>
-      <div
-        style={{
-          display:"flex",
-          flexDirection:"column",
-          alignItems:"center"
-        }}>
-      <div style={{
-        display: "flex",
-        flexDirection: "row",
-        gap: "12px",
-        maxWidth:"1500px",
-        flexWrap:"wrap",
-        backgroundColor:"rgba(205,127,50,1)",
-        padding:"25px 10px",
-        backgroundImage: `
-            repeating-linear-gradient(90deg, #000 0px, #000 15px, transparent 15px, transparent 30px),
-            repeating-linear-gradient(90deg, #000 0px, #000 15px, transparent 15px, transparent 30px)
-          `,
-          backgroundSize: "100% 12px",
-          backgroundPosition: "top left, bottom left",
-          backgroundRepeat: "repeat-x, repeat-x"
-      }}>
-      {prima_parte.map((g) => (
-        <Selector id={g} key={g} func={() => toggleGeneri(g) } isActive={genscelti.includes(g)} ></Selector>
-      ))}
-      </div>
-      <p>Seleziona il genere</p>
-      <div style={{
-             display: "flex",
-             flexDirection: "row",
-             gap: "12px",
-             maxWidth:"1500px",
-             flexWrap:"wrap",
-           }}>
-           {seconda_parte.map((g) => (
-             <Selector id={g} key={g} func={() => toggleGeneri(g) } isActive={genscelti.includes(g)} ></Selector>
-           ))}
-           </div>
-      <button onClick={() => prosegui()}>Avanti</button>
-      </div>
+      <div>
+        {prima_parte.map((g) => <button key={g} onClick={() => toggleGeneri(g)}>{g}</button>)}
+     </div>
+      <div>
+        {seconda_parte.map((g) => <button key={g} onClick={() => toggleGeneri(g)}>{g}</button>)}
+     </div>
+
+      <button onClick={()=>prosegui()}>prosegui</button>
+
+
     </>
   );
 }
