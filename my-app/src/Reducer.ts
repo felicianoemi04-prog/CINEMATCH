@@ -1,7 +1,8 @@
 import Calcolo from "./script/Suggerimenti";
 import { CatalogoFilm } from "./data/nuovonuovocat";
 import type{ Stato } from "./script/Suggerimenti";
-import { CatalogoSerie } from "./data/catalogoSerieIndie";
+import { CatalogoSerie } from "./data/catalogo_serie";
+import { CatalogoCorti } from "./data/catalogo_corti";
 type action =
   | { type: "like"; payload: number }
   | { type: "dislike"; payload: number }
@@ -16,7 +17,7 @@ type action =
 
 
 export default function Reducer(state: Stato, action: action) {
-  const cataloghi={"Film":CatalogoFilm,"SerieTV":CatalogoSerie}
+  const cataloghi = { "Film": CatalogoFilm, "SerieTV": CatalogoSerie, "Corti":CatalogoCorti}
   const Catalogo=cataloghi[state.modalita]
   switch (action.type) {
     case "set_mediatype": {
@@ -76,7 +77,7 @@ export default function Reducer(state: Stato, action: action) {
       };
     case "vedi": {
       const cor = state.corrente
-      const nuovivisti = [...state.visti, cor.id]
+      const nuovivisti = state.visti.includes(cor.id) ? [...state.visti] : [...state.visti, cor.id];
       return { ...state, visti: nuovivisti }
     };
     case "agg_piat":

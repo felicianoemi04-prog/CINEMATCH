@@ -1,6 +1,6 @@
 // File generato automaticamente dallo script Python
 import type { Media } from "../script/Suggerimenti";
-export const CatalogoSerie: Media[] = [
+export const atalogoSerie: Media[] = [
   {
     "id": 1,
     "nome": "The Walking Dead",
